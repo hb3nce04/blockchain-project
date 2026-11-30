@@ -1,3 +1,4 @@
+import hashlib
 import json
 import time
 
@@ -31,3 +32,8 @@ class Transaction:
         if address_from_pubkey(self.sender_pubkey) != self.sender:
             return False
         return verify_signature(self.sender_pubkey, self.payload(), self.signature)
+
+    def hash(self) -> str:
+        signature = self.signature if self.signature else b""
+        data = self.payload() + signature
+        return hashlib.sha256(data).hexdigest()
