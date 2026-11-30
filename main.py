@@ -91,7 +91,7 @@ def main() -> None:
         print(f"  {short(sibling)} ({side})")
     print(f"verify_proof(car-001):     {verify_proof(leaves[index], proof, first_block.merkle_root)}")
     fake = signed_transaction("car-001", authority, carol).hash()
-    print(f"verify_proof(hamis tx):    {verify_proof(fake, proof, first_block.merkle_root)}")
+    print(f"verify_proof(hamis tranzakció):    {verify_proof(fake, proof, first_block.merkle_root)}")
 
     section("Tamper-check")
     print(f"Módosítás előtt is_valid(): {chain.is_valid()}")
