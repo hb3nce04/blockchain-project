@@ -29,7 +29,7 @@ def main() -> None:
     authority, alice, bob, carol = Wallet(), Wallet(), Wallet(), Wallet()
     entities = ("Authority", authority), ("Alice", alice), ("Bob", bob), ("Carol", carol)
     for name, wallet in entities:
-        print(f"{name:<10} cím: {short(wallet.address)} nyilvános: {short(wallet.public_bytes.hex())}")
+        print(f"{name:<10} cím: {short(wallet.address)} kulcs: {short(wallet.public_bytes.hex())}")
     names = {wallet.address: name for name, wallet in entities}
 
     section("Kibocsátás")
