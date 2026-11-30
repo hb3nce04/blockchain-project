@@ -7,6 +7,8 @@ Peer-to-peer (P2P) elven működő, manipulációbiztos nyílt rendszer, amely d
 
 ## Telepítés és futtatás
 
+Követelmény: **Python 3.10 vagy újabb**.
+
 Virtuális környezet és függőségek (Windows; Linux/macOS alatt az aktiválás: `source .venv/bin/activate`):
 
 ```
@@ -36,7 +38,7 @@ python -m pytest
 | `merkle.py` | Merkle-fa, Merkle-gyökér, Merkle-bizonyíték generálása és ellenőrzése |
 | `blockchain.py` | Blokk, hash-lánc, Proof-of-Work, lánc-validálás |
 | `main.py` | CLI demonstráció |
-| `tests/` | Egységtesztek |
+| `tests/` | Egységtesztek (pytest, 39 teszt) |
 
 ## Követelmények
 
@@ -44,26 +46,26 @@ python -m pytest
 
 **Cél:** a tulajdonjogok átruházásának és a tranzakciók hitelesítésének biztosítása.
 
-- [ ] Elliptikus görbe kriptográfia (ECC) használata (pl. secp256k1 vagy ed25519 görbe)
-- [ ] Minden felhasználó rendelkezik privát és nyilvános kulcspárral; a nyilvános kulcs vagy annak hash-e szolgál címként
-- [ ] A tranzakciókat a feladó digitálisan aláírja a privát kulcsával
-- [ ] A hálózat többi csomópontja a nyilvános kulcs segítségével ellenőrzi az aláírás érvényességét, mielőtt elfogadná a tranzakciót
+- [x] Elliptikus görbe kriptográfia (ECC) használata (pl. secp256k1 vagy ed25519 görbe)
+- [x] Minden felhasználó rendelkezik privát és nyilvános kulcspárral; a nyilvános kulcs vagy annak hash-e szolgál címként
+- [x] A tranzakciókat a feladó digitálisan aláírja a privát kulcsával
+- [x] A hálózat többi csomópontja a nyilvános kulcs segítségével ellenőrzi az aláírás érvényességét, mielőtt elfogadná a tranzakciót
 
 ### 2. Tranzakció- és blokk-láncolás (hash-lánc)
 
 **Cél:** a tranzakciók történetiségének, időbeliségének és visszamenőleges módosíthatatlanságának garantálása.
 
-- [ ] Kriptográfiai hash-függvény (pl. SHA-256) használata
-- [ ] Minden blokk tartalmazza az előző blokk fejlécének hash-értékét (`previous_hash`)
-- [ ] Bármely korábbi tranzakció vagy adat módosítása érvényteleníti az utána következő teljes láncot
+- [x] Kriptográfiai hash-függvény (pl. SHA-256) használata
+- [x] Minden blokk tartalmazza az előző blokk fejlécének hash-értékét (`previous_hash`)
+- [x] Bármely korábbi tranzakció vagy adat módosítása érvényteleníti az utána következő teljes láncot
 
 ### 3. Hatékony adatstruktúra (Merkle-fa)
 
 **Cél:** a blokkban lévő tranzakciók integritásának gyors és hatékony ellenőrzése.
 
-- [ ] A blokkban található tranzakciókból Merkle-fa (hash-fa) felépítése
-- [ ] A blokkfejlécben csak a Merkle-gyökér (Merkle Root) kerül tárolásra
-- [ ] Merkle-bizonyíték (Merkle Proof) generálása és ellenőrzése, amely lehetővé teszi egy adott tranzakció létezésének igazolását a teljes blokk letöltése nélkül
+- [x] A blokkban található tranzakciókból Merkle-fa (hash-fa) felépítése
+- [x] A blokkfejlécben csak a Merkle-gyökér (Merkle Root) kerül tárolásra
+- [x] Merkle-bizonyíték (Merkle Proof) generálása és ellenőrzése, amely lehetővé teszi egy adott tranzakció létezésének igazolását a teljes blokk letöltése nélkül
 
 ### 4. Konszenzus mechanizmus
 
@@ -71,8 +73,8 @@ python -m pytest
 
 Legalább egy megvalósítása az alábbiak közül:
 
-- [ ] **Proof-of-Work (PoW):** megfelelő bányászati nehézség (difficulty) és nonce mező használata; a blokk hash-ének megadott számú nullával kell kezdődnie
-- [ ] *Alternatíva:* Proof-of-Authority (PoA) vagy Raft/PBFT alapú konszenzus modul
+- [x] **Proof-of-Work (PoW):** megfelelő bányászati nehézség (difficulty) és nonce mező használata; a blokk hash-ének megadott számú nullával kell kezdődnie
+- [ ] *Alternatíva:* Proof-of-Authority (PoA) vagy Raft/PBFT alapú konszenzus modul — nem került megvalósításra, a PoW teljesíti a követelményt
 
 ## Technikai elvárások
 
@@ -83,8 +85,28 @@ Legalább egy megvalósítása az alábbiak közül:
 
 ### Demonstrációs szcenárió (CLI)
 
-- [ ] Új kulcspár generálása
-- [ ] Új tranzakció létrehozása és aláírása
-- [ ] Új blokk bányászata / hozzáadása a lánchoz
-- [ ] A lánc érvényességének ellenőrzése (tamper-check)
-- [ ] Egy érvénytelen / hamisított tranzakció elutasításának bemutatása
+- [x] Új kulcspár generálása
+- [x] Új tranzakció létrehozása és aláírása
+- [x] Új blokk bányászata / hozzáadása a lánchoz
+- [x] A lánc érvényességének ellenőrzése (tamper-check)
+- [x] Egy érvénytelen / hamisított tranzakció elutasításának bemutatása
+
+## Tervezési döntések
+
+- **Kibocsátó (authority):** az eszközöket egy kitüntetett kulcspár bocsátja ki (pl. földhivatal).
+  Csak olyan eszközt adhat ki, aminek még nincs tulajdonosa; a tranzakcióit ugyanúgy alá kell írnia.
+  Minden további átruházást csak az eszköz aktuális tulajdonosa írhat alá.
+- **Cím:** a nyilvános kulcs SHA-256 hash-e (hex).
+- **Aláírt tartalom:** a tranzakció összes mezője az aláírás kivételével, determinisztikus JSON-ként (`sort_keys=True`).
+- **Merkle-levél:** a tranzakció hash-e (payload + aláírás). Páratlan számú elemnél az utolsó duplázódik.
+- **Blokk hash-e:** csak a fejléc hash-e; a tranzakciókat a Merkle-gyökér köti a fejléchez.
+- **Genesis:** az első blokk `previous_hash` értéke 64 darab `0`.
+- **Lánc-validálás:** az `is_valid()` minden blokkot és tranzakciót újraszámol, és az állapotot nulláról újrajátssza.
+- **Atomicitás:** ha egy blokk bármely tranzakciója érvénytelen, a blokk egyik tranzakciója sem kerül be.
+
+## Ismert korlátok (tudatos egyszerűsítések)
+
+- **Nincs valódi P2P hálózat:** a csomópontok ellenőrzési logikáját az `add_block()` és az `is_valid()` valósítja meg; hálózati kommunikáció, elágazás- (fork) kezelés és leghosszabb-lánc szabály nincs.
+- **Replay támadás:** egy korábbi, érvényes tranzakció újra beküldhető, ha az eszköz időközben visszakerült az eredeti feladóhoz. Megoldás lehetne tranzakciónkénti nonce vagy a felhasznált tranzakció-hash-ek nyilvántartása.
+- **Fix nehézség:** a difficulty nem igazodik automatikusan a bányászati sebességhez.
+- **Kulcsok csak memóriában:** a walletek nem kerülnek mentésre; élesben a privát kulcsot titkosítva kellene tárolni.
