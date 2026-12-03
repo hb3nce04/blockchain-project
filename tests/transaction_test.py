@@ -1,3 +1,10 @@
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from transaction import Transaction
 from wallet import Wallet
 
@@ -32,3 +39,6 @@ def test_foreign_pubkey_next_to_sender_address_is_invalid():
     tx = Transaction("property-001", alice.address, bob.address, carol.public_bytes)
     tx.sign(carol)
     assert not tx.is_valid()
+
+if __name__ == "__main__":
+    sys.exit(pytest.main([__file__, "-v"]))

@@ -1,3 +1,10 @@
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from wallet import Wallet, verify_signature, address_from_pubkey
 
 DATA = b"hello"
@@ -20,3 +27,6 @@ def test_address_is_pubkey_hash():
     w = Wallet()
     assert address_from_pubkey(w.public_bytes) == w.address
     assert len(w.address) == 64
+
+if __name__ == "__main__":
+    sys.exit(pytest.main([__file__, "-v"]))

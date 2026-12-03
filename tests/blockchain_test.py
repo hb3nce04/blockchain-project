@@ -1,4 +1,9 @@
+import sys
+from pathlib import Path
+
 import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from blockchain import Blockchain
 from merkle import merkle_root
@@ -114,3 +119,6 @@ def test_lowered_difficulty_detected(setup):
     block.merkle_root = merkle_root([tx.hash() for tx in block.transactions])
     block.difficulty = 0
     assert not chain.is_valid()
+
+if __name__ == "__main__":
+    sys.exit(pytest.main([__file__, "-v"]))
