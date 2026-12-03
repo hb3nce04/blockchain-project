@@ -120,5 +120,14 @@ def test_lowered_difficulty_detected(setup):
     block.difficulty = 0
     assert not chain.is_valid()
 
+def test_replay_rejected(setup):
+    chain, authority, alice, bob, carol = setup
+    old_transfer = chain.chain[1].transactions[0]
+    chain.add_block([signed_tx("property-001", bob, alice)])
+    with pytest.raises(ValueError):
+        chain.add_block([old_transfer])
+    assert chain.owner_of("property-001") == alice.address
+    assert len(chain.chain) == 3
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

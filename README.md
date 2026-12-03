@@ -108,11 +108,11 @@ Legalább egy megvalósítása az alábbiak közül:
 - **Blokk hash-e:** csak a fejléc hash-e; a tranzakciókat a Merkle-gyökér köti a fejléchez.
 - **Genesis:** az első blokk `previous_hash` értéke 64 darab `0`.
 - **Lánc-validálás:** az `is_valid()` minden blokkot és tranzakciót újraszámol, és az állapotot nulláról újrajátssza.
+- **Replay-védelem:** a lánc eszközönként nyilvántartja a legutóbbi átruházás időbélyegét, és csak ennél újabb tranzakciót fogad el. A régi tranzakció időbélyege az aláírás miatt nem módosítható, így újraküldve elutasításra kerül.
 - **Atomicitás:** ha egy blokk bármely tranzakciója érvénytelen, a blokk egyik tranzakciója sem kerül be.
 
 ## Ismert korlátok (tudatos egyszerűsítések)
 
 - **Nincs valódi P2P hálózat:** a csomópontok ellenőrzési logikáját az `add_block()` és az `is_valid()` valósítja meg; hálózati kommunikáció, elágazás- (fork) kezelés és leghosszabb-lánc szabály nincs.
-- **Replay támadás:** egy korábbi, érvényes tranzakció újra beküldhető, ha az eszköz időközben visszakerült az eredeti feladóhoz. Megoldás lehetne tranzakciónkénti nonce vagy a felhasznált tranzakció-hash-ek nyilvántartása.
 - **Fix nehézség:** a difficulty nem igazodik automatikusan a bányászati sebességhez.
 - **Kulcsok csak memóriában:** a walletek nem kerülnek mentésre; élesben a privát kulcsot titkosítva kellene tárolni.

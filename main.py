@@ -77,7 +77,11 @@ def main() -> None:
     tampered.recipient = carol.address
     try_add(chain, tampered, "c) Bob aláírja: car-001 -> Alice, utána átírják Carolra")
 
-    print(f"\nA lánc változatlan: {len(chain.chain)} blokk, is_valid(): {chain.is_valid()}")
+    give_back = signed_transaction("property-001", bob, alice)
+    try_add(chain, give_back, "d) Bob visszaadja a property-001-et Alice-nak (szabályos)")
+    try_add(chain, transfer, "   ...majd valaki újra beküldi a régi Alice -> Bob tranzakciót (replay)")
+
+    print(f"\nA hamis tranzakciók nem kerültek be: {len(chain.chain)} blokk, is_valid(): {chain.is_valid()}")
 
     section("Merkle-fa")
     first_block = chain.chain[0]
