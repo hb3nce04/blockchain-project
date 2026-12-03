@@ -23,10 +23,16 @@ Demonstrációs szcenárió:
 python main.py
 ```
 
-Tesztek:
+Tesztek (az összes):
 
 ```
-python -m pytest
+python run_tests.py
+```
+
+Egy tesztfájl külön is futtatható, pl.:
+
+```
+python tests/merkle_test.py
 ```
 
 ## Projektstruktúra
@@ -98,7 +104,7 @@ Legalább egy megvalósítása az alábbiak közül:
   Minden további átruházást csak az eszköz aktuális tulajdonosa írhat alá.
 - **Cím:** a nyilvános kulcs SHA-256 hash-e (hex).
 - **Aláírt tartalom:** a tranzakció összes mezője az aláírás kivételével, determinisztikus JSON-ként (`sort_keys=True`).
-- **Merkle-levél:** a tranzakció hash-e (payload + aláírás). Páratlan számú elemnél az utolsó duplázódik.
+- **Merkle-levél:** a tranzakció hash-e (payload + aláírás). Páratlan számú elemnél a pár nélküli elem változatlanul feljebb csúszik a következő szintre.
 - **Blokk hash-e:** csak a fejléc hash-e; a tranzakciókat a Merkle-gyökér köti a fejléchez.
 - **Genesis:** az első blokk `previous_hash` értéke 64 darab `0`.
 - **Lánc-validálás:** az `is_valid()` minden blokkot és tranzakciót újraszámol, és az állapotot nulláról újrajátssza.
